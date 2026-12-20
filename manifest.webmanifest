@@ -1,0 +1,23 @@
+{
+ "name": "ばあちゃんちの夏が終わらない",
+ "short_name": "ばあちゃんちの夏",
+ "start_url": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#25a9e8",
+ "theme_color": "#25a9e8",
+ "lang": "ja",
+ "icons": [
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-1024.png",
+   "sizes": "1024x1024",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
