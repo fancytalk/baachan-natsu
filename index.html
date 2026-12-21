@@ -953,7 +953,7 @@ const away=ms=>{const hr=8+4*S.perm[10],s=Math.min(ms/1000,hr*3600);if(S.phase!=
 let dev=0;
 const enc=()=>btoa(unescape(encodeURIComponent(JSON.stringify(S)))),dec=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/\s/g,'')))));
 const settings=()=>{let sure=0;const inGame=began&&S.phase==='play'&&$('title').hidden,test=dev>=5||location.hash==='#test';
- card(`<header>設定</header><button class="go sub" id="m0">音楽：${S.bgm?'オン':'オフ'}</button><button class="go sub" id="m1">効果音：${S.mute?'オフ':'オン'}</button><button class="go sub" id="m6">あそびかた</button><button class="go sub" id="m7">ひっこしコード</button>${inGame?'<button class="go sub" id="m8">タイトルへもどる</button>':''}<button class="go sub" id="m4">さいしょからやり直す</button>${inGame&&test?`<h2 style="font-size:17px;margin-top:18px">確認用</h2><button class="go sub" id="m2">早送り：${fast>1?'10倍':'オフ'}</button><button class="go sub" id="m3">この料理を飛ばす</button>`:''}<button class="go" id="go">もどる</button><p class="n" id="ver" style="margin-bottom:0">記録はこの端末の中だけに保存され、外には送られません。<br>ver 3.0</p>`,[
+ card(`<header>設定</header><button class="go sub" id="m0">音楽：${S.bgm?'オン':'オフ'}</button><button class="go sub" id="m1">効果音：${S.mute?'オフ':'オン'}</button><button class="go sub" id="m6">あそびかた</button><button class="go sub" id="m7">ひっこしコード</button>${inGame?'<button class="go sub" id="m8">タイトルへもどる</button>':''}<button class="go sub" id="m4">さいしょからやり直す</button>${inGame&&test?`<h2 style="font-size:17px;margin-top:18px">確認用</h2><button class="go sub" id="m2">早送り：${fast>1?'10倍':'オフ'}</button><button class="go sub" id="m3">この料理を飛ばす</button>`:''}<button class="go" id="go">もどる</button><p class="n" id="ver" style="margin-bottom:0">記録はこの端末の中だけに保存され、外には送られません。<br>ver 3.0.1</p>`,[
  ['m0',()=>{S.bgm=!S.bgm;$('m0').textContent='音楽：'+(S.bgm?'オン':'オフ');save()}],
  ['m1',()=>{S.mute=!S.mute;$('m1').textContent='効果音：'+(S.mute?'オフ':'オン');save()}],
  ['m6',help],['m7',move],
@@ -1061,7 +1061,7 @@ const CUTS=[
 let opT=0,opK=0,opEnd=null,CL=CUTS,opMs=3000;
 const C32=[
  ['冷蔵庫、からっぽ！ これで 9月だ！',()=>BASE+RAY(200,330,'#57c3f2')+CALC('1',200,320,1.35,'slam','9月')+U('boku',90,650,1,'bobs'),()=>{jingle()}],
- ['「まだまだ あるよ！」（冷蔵庫ぱんぱん）',()=>`<rect x="-400" y="-400" width="1200" height="1500" fill="#ffe45c"/>${RAY(200,380,'#fffdf6')}<g class="fall"><g transform="translate(200 330)">${FOOD(1,0,0,1.5)}</g></g>${U('baau',200,660,1.6)}`,()=>{beep(110,.35,'sine',.3,0,40);noise(.18,.12,600)}],
+ ['「冷蔵庫、また いっぱいだよ！」',()=>`<rect x="-400" y="-400" width="1200" height="1500" fill="#ffe45c"/>${RAY(200,380,'#fffdf6')}<g class="fall"><g transform="translate(200 330)">${FOOD(1,0,0,1.5)}</g></g>${U('baau',200,660,1.6)}`,()=>{beep(110,.35,'sine',.3,0,40);noise(.18,.12,600)}],
  ['9月……じゃなくて、8月32日！？',()=>BASE+RAY(200,330,'#57c3f2')+`<g class="shake">${CALC('32',200,320,1.35,'spin2')}</g>${U('boku',90,650,1,'bobs')}`,()=>{beep(880,.08,'square',.07);beep(660,.08,'square',.07,.1);beep(440,.3,'square',.07,.2)}],
  ['「何日まで あるのー！？」',()=>`<rect x="-400" y="-400" width="1200" height="1500" fill="#1d1b4d"/><g fill="#fffdf6">${Array.from({length:50},(_,i)=>`<circle cx="${i*137%400}" cy="${i*211%700}" r="${i%6?1.5:3}"/>`).join('')}</g>${CALC('32',110,250,.7)}${CALC('48',290,230,.7)}${CALC('100',200,380,.8,'slam')}${U('boku',200,660,1.4,'bobs')}`,()=>{beep(200,1.2,'sine',.12,0,900)}]];
 const ev32=f=>{opEnd=f;opK=0;CL=C32;opMs=1700;mode='';$('op').hidden=false;cut()};
