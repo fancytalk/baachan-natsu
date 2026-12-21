@@ -248,7 +248,7 @@ button:focus-visible,#scene:focus-visible{outline:3px solid #1b6fc2;outline-offs
 #shop strong{display:block;font-weight:900;line-height:1.3}
 #shop small{display:flex!important;flex-wrap:wrap;gap:2px 6px;align-items:center}#shop .nx{font-weight:700}#shop .nx.hot{color:#c4271b!important;font-weight:900}#shop u{text-decoration:none;background:var(--mura);color:#fff;border-radius:6px;font-size:13px;padding:0 6px;margin-left:6px;white-space:nowrap}#shop em i{display:block;font-style:normal;font-size:13px;line-height:1}#shop em:has(i){line-height:1.25;padding-block:4px}
 #bulk{flex:none;display:grid;grid-template-columns:repeat(4,1fr);margin:0 10px 7px;border:3px solid var(--ink);border-radius:11px;overflow:hidden}#bulk button{min-height:38px;background:#fffdf6;font-weight:900;font-size:14px;padding:0}#bulk button+button{border-left:3px solid var(--ink)}#bulk [aria-pressed=true]{background:var(--ink);color:#fff}
-@media(max-width:819px){.min #bulk{display:none!important}}
+#bulk{display:none!important}
 #shop .ap{font-size:14px;font-weight:900;background:#ffd3e4;border-radius:6px;padding:0 5px;white-space:nowrap}
 #shop small{display:block;font-size:13px;line-height:1.3}
 #shop .mb{height:5px;margin-top:3px}#shop .mb i{background:#1b6fc2}
@@ -952,7 +952,7 @@ const away=ms=>{const hr=8+4*S.perm[10],s=Math.min(ms/1000,hr*3600);if(S.phase!=
 let dev=0;
 const enc=()=>btoa(unescape(encodeURIComponent(JSON.stringify(S)))),dec=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/\s/g,'')))));
 const settings=()=>{let sure=0;const inGame=began&&S.phase==='play'&&$('title').hidden,test=dev>=5||location.hash==='#test';
- card(`<header>設定</header><button class="go sub" id="m0">音楽：${S.bgm?'オン':'オフ'}</button><button class="go sub" id="m1">効果音：${S.mute?'オフ':'オン'}</button><button class="go sub" id="m9">オープニングを見る</button><button class="go sub" id="m6">あそびかた</button><button class="go sub" id="m7">ひっこしコード</button>${inGame?'<button class="go sub" id="m8">タイトルへもどる</button>':''}<button class="go sub" id="m4">さいしょからやり直す</button>${inGame&&test?`<h2 style="font-size:17px;margin-top:18px">確認用</h2><button class="go sub" id="m2">早送り：${fast>1?'10倍':'オフ'}</button><button class="go sub" id="m3">この料理を飛ばす</button>`:''}<button class="go" id="go">もどる</button><p class="n" id="ver" style="margin-bottom:0">記録はこの端末の中だけに保存され、外には送られません。<br>ver 3.0.2</p>`,[
+ card(`<header>設定</header><button class="go sub" id="m0">音楽：${S.bgm?'オン':'オフ'}</button><button class="go sub" id="m1">効果音：${S.mute?'オフ':'オン'}</button><button class="go sub" id="m9">オープニングを見る</button><button class="go sub" id="m6">あそびかた</button><button class="go sub" id="m7">ひっこしコード</button>${inGame?'<button class="go sub" id="m8">タイトルへもどる</button>':''}<button class="go sub" id="m4">さいしょからやり直す</button>${inGame&&test?`<h2 style="font-size:17px;margin-top:18px">確認用</h2><button class="go sub" id="m2">早送り：${fast>1?'10倍':'オフ'}</button><button class="go sub" id="m3">この料理を飛ばす</button>`:''}<button class="go" id="go">もどる</button><p class="n" id="ver" style="margin-bottom:0">記録はこの端末の中だけに保存され、外には送られません。<br>ver 3.0.3</p>`,[
  ['m0',()=>{S.bgm=!S.bgm;$('m0').textContent='音楽：'+(S.bgm?'オン':'オフ');save()}],
  ['m1',()=>{S.mute=!S.mute;$('m1').textContent='効果音：'+(S.mute?'オフ':'オン');save()}],
  ['m6',help],['m7',move],['m9',()=>{closeCard();wake();opening(null)}],
@@ -1071,7 +1071,7 @@ $('op').onclick=e=>{if(e.target.id!=='skip')cut()};$('skip').onclick=()=>{opK=CL
 const clean=s=>{if(!s||s.v!==1||!(s.st>=0)||!Array.isArray(s.own)||s.own.length!==PALS.length)return null;
  const f=fresh(),o={...f},N=x=>Number.isFinite(+x)&&+x>=0?+x:0;
  for(const k in f){const v=s[k];if(v===undefined)continue;if(typeof f[k]==='number')o[k]=N(v);else if(typeof f[k]==='boolean')o[k]=!!v;else if(k==='phase')o[k]=['intro','play','clear','end','done'].includes(v)?v:'intro';else if(k==='day')o[k]=String(v).replace(/[^0-9-]/g,'');else if(k==='album')o[k]=f.album.map((_,i)=>v&&v[i]?{a:Math.min(N(v[i].a)|0,TALKALL[i].a.length-1)}:null);else if(k==='life')for(const z in f.life)o.life[z]=N(v&&v[z]);else if(Array.isArray(f[k]))o[k]=f[k].map((_,i)=>N(v&&v[i]))}
- o.st=Math.min(5000,o.st|0);o.sheet=Math.min(2,o.sheet|0);o.bulk=Math.min(3,o.bulk|0);o.sl=o.sl.map(v=>Math.min(10,v|0));o.plv=Math.max(1,Math.min(999,o.plv|0));o.rq=o.rq.map(v=>Math.floor(v));for(let k=0;k<3;k++)if(!(o.rq[k*3]>=1&&o.rq[k*3]<=9)||!(o.rq[k*3+1]>=1))o.rq[k*3]=0;o.slot=o.slot.map(v=>Math.min(SKILLS.length,v|0)).map((v,k,a)=>a.indexOf(v)<k?0:v);
+ o.st=Math.min(5000,o.st|0);o.sheet=Math.min(2,o.sheet|0);o.bulk=0;o.sl=o.sl.map(v=>Math.min(10,v|0));o.plv=Math.max(1,Math.min(999,o.plv|0));o.rq=o.rq.map(v=>Math.floor(v));for(let k=0;k<3;k++)if(!(o.rq[k*3]>=1&&o.rq[k*3]<=9)||!(o.rq[k*3+1]>=1))o.rq[k*3]=0;o.slot=o.slot.map(v=>Math.min(SKILLS.length,v|0)).map((v,k,a)=>a.indexOf(v)<k?0:v);
  if(o.st&&!o.album[0])for(let i=0;i<Math.min(30,o.st);i++)o.album[i]=o.album[i]||{a:0};
  if(s.seen===undefined&&o.total)o.seen=false;
  if(s.d32===undefined&&o.best>=1)o.d32=true;
