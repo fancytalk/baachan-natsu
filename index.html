@@ -648,6 +648,7 @@ const drawOne=a=>{const fly=a.i>4,walk=!a.ex&&(a.w<=0||a.go)&&a.f<1,[ey,er]=exY(
 const HIMG=[];let heroT=0;
 const drawHeroes=dt=>{heroT+=dt;const on=HERO.map((h,i)=>i).filter(i=>S.hero[i]).sort((a,b)=>HERO[b].r*20+S.hero[b]-HERO[a].r*20-S.hero[a]).slice(0,4);if(!on.length||!TB)return;const{x,y,a,b}=TB,sz=Math.min(84,a*.5);
  on.forEach((i,k)=>{const m=HIMG[i]||(HIMG[i]=toImg($('hr'+i).innerHTML,'0 0 100 100',200,200));if(!m.c)return;const px=x+[-.9,.9,-.66,.66][k]*a,py=y+[.05,.05,-.55,-.55][k]*b+Math.sin(heroT*3+k)*2;fc.drawImage(m.c,px-sz/2,py-sz*.85,sz,sz)})};
+let BOKU=null;const drawBoku=()=>{if(!TB)return;const m=BOKU||(BOKU=toImg($('boku').innerHTML,'-60 -150 120 155',240,310));if(!m.c)return;const{x,y,a,b}=TB,h=Math.min(165,a*.8),w=h*120/155,bob=Math.abs(Math.sin(heroT*7))*3;fc.drawImage(m.c,x-w/2,y-b*.55-h*.97+bob,w,h)};
 const drawTable=()=>{const{x,y,a,b}=TB,E=(dy,ra,rb)=>{fc.beginPath();fc.ellipse(x,y+dy,ra,rb,0,0,7)};fc.lineJoin='round';fc.strokeStyle=INK;
  fc.fillStyle='#29252d30';E(26,a*.96,b*.9);fc.fill();fc.lineWidth=3.5;fc.fillStyle='#7d461b';for(const q of[-.62,.62]){fc.beginPath();fc.rect(x+q*a-9,y+b*.55,18,b*.45+12);fc.fill();fc.stroke()}
  fc.lineWidth=5;E(11,a,b);fc.stroke();E(0,a,b);fc.stroke();fc.fillStyle='#8f5220';E(11,a,b);fc.fill();fc.lineWidth=3;E(0,a,b);fc.fillStyle='#cf8d48';fc.fill();fc.stroke();
@@ -757,7 +758,7 @@ const field=dt=>{dt=Math.min(dt,.05);fitField();if((srcT-=dt)<=0){srcT=1;findFoo
  if(press&&press.g&&(press.t+=dt)>.2){press.t=0;serve(1,1)}
  if(pose>0&&(pose-=dt)<=0)setFace();
  if(chainT>0&&(chainT-=dt)<=0)chain=0;
- fc.clearRect(0,0,fw,fh);herd(dt);crowd.filter(a=>a.i>4).forEach(drawOne);drawTable();drawHeroes(dt);
+ fc.clearRect(0,0,fw,fh);herd(dt);crowd.filter(a=>a.i>4).forEach(drawOne);drawBoku();drawTable();drawHeroes(dt);
  for(let i=0;i<bits.length;i++){const b=bits[i];if(b.vy||b.vx)continue;let n=0;for(let j=0;j<i;j++){const c=bits[j];if(Math.abs(c.gy-b.gy)<11&&Math.abs(c.x-b.x)<25)n++}b.up+=(Math.min(5,n)*13-b.up)*Math.min(1,dt*9)}
  const order=bits.slice().sort((a,b)=>a.gy-b.gy||a.up-b.up);
  for(const b of order){b.t+=dt;const air=b.y<b.gy||b.vy<0;if(air){b.vy+=900*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.x<16||b.x>fw-16){b.vx*=-.7;b.x=Math.max(16,Math.min(fw-16,b.x))}if(b.y>=b.gy&&b.vy>0){b.y=b.gy;if(b.vy>130){b.vy*=-.3;b.vx=0;b.x=b.tx}else{b.vy=0;b.vx=0;b.a*=.3}}}
@@ -952,7 +953,7 @@ const away=ms=>{const hr=8+4*S.perm[10],s=Math.min(ms/1000,hr*3600);if(S.phase!=
 let dev=0;
 const enc=()=>btoa(unescape(encodeURIComponent(JSON.stringify(S)))),dec=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/\s/g,'')))));
 const settings=()=>{let sure=0;const inGame=began&&S.phase==='play'&&$('title').hidden,test=dev>=5||location.hash==='#test';
- card(`<header>設定</header><button class="go sub" id="m0">音楽：${S.bgm?'オン':'オフ'}</button><button class="go sub" id="m1">効果音：${S.mute?'オフ':'オン'}</button><button class="go sub" id="m9">オープニングを見る</button><button class="go sub" id="m6">あそびかた</button><button class="go sub" id="m7">ひっこしコード</button>${inGame?'<button class="go sub" id="m8">タイトルへもどる</button>':''}<button class="go sub" id="m4">さいしょからやり直す</button>${inGame&&test?`<h2 style="font-size:17px;margin-top:18px">確認用</h2><button class="go sub" id="m2">早送り：${fast>1?'10倍':'オフ'}</button><button class="go sub" id="m3">この料理を飛ばす</button>`:''}<button class="go" id="go">もどる</button><p class="n" id="ver" style="margin-bottom:0">記録はこの端末の中だけに保存され、外には送られません。<br>ver 3.0.5</p>`,[
+ card(`<header>設定</header><button class="go sub" id="m0">音楽：${S.bgm?'オン':'オフ'}</button><button class="go sub" id="m1">効果音：${S.mute?'オフ':'オン'}</button><button class="go sub" id="m9">オープニングを見る</button><button class="go sub" id="m6">あそびかた</button><button class="go sub" id="m7">ひっこしコード</button>${inGame?'<button class="go sub" id="m8">タイトルへもどる</button>':''}<button class="go sub" id="m4">さいしょからやり直す</button>${inGame&&test?`<h2 style="font-size:17px;margin-top:18px">確認用</h2><button class="go sub" id="m2">早送り：${fast>1?'10倍':'オフ'}</button><button class="go sub" id="m3">この料理を飛ばす</button>`:''}<button class="go" id="go">もどる</button><p class="n" id="ver" style="margin-bottom:0">記録はこの端末の中だけに保存され、外には送られません。<br>ver 3.0.6</p>`,[
  ['m0',()=>{S.bgm=!S.bgm;$('m0').textContent='音楽：'+(S.bgm?'オン':'オフ');save()}],
  ['m1',()=>{S.mute=!S.mute;$('m1').textContent='効果音：'+(S.mute?'オフ':'オン');save()}],
  ['m6',help],['m7',move],['m9',()=>{closeCard();wake();opening(null)}],
