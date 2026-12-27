@@ -7,7 +7,7 @@
 　　公開先：https://fancytalk.github.io/baachan-natsu/（og:image はこのURLに合わせ済み）
 ・sw.js ……………… 電波なしでも遊べるようにするファイル。更新したら中の V の数字を1つ上げる
 
-確認用メニュー：アドレスの最後に #test を付けて開き、きろく→設定。早送りと料理の飛ばしが使えます。
+確認用メニュー（早送りなど）は、公開版では使えません。
 
 文字の書体：Mochiy Pop One、Zen Maru Gothic（SIL Open Font License 1.1。ゲームに組みこんで使えます）
 記録：遊んだ端末の中だけに保存。外部への送信・広告・課金はありません。
